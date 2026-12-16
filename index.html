@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="description" content="로그인·본인인증 없이 1분 컷으로 끝나는 공식 기프티콘 이벤트를 매일 18:30에 정리. 퀴즈 정답까지 포함." />
+<meta name="theme-color" content="#12141a" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="오늘의 공짜 레이더" />
+<meta property="og:title" content="오늘의 공짜 레이더 · 매일 18:30 무료 기프티콘 이벤트" />
+<meta property="og:description" content="로그인 없이 1분 컷 공짜 기프티콘 이벤트 매일 자동 업데이트" />
+<meta property="og:url" content="https://p971011-ui.github.io/today-radar/" />
+<meta property="og:locale" content="ko_KR" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="오늘의 공짜 레이더" />
+<meta name="twitter:description" content="로그인 없이 1분 컷 공짜 기프티콘 이벤트 매일 자동 업데이트" />
+<link rel="canonical" href="https://p971011-ui.github.io/today-radar/" />
+<title>오늘의 공짜 레이더 · 매일 18:30 무료 기프티콘 이벤트</title>
+<style>
+  :root {
+    --bg: #f5f4f0;
+    --surface: #ffffff;
+    --surface-2: #f1efe9;
+    --surface-3: #e9e6de;
+    --ink: #111214;
+    --ink-2: #2b2d33;
+    --muted: #6d7078;
+    --line: #e6e2da;
+    --brand: #ff5a1f;
+    --brand-strong: #e2460d;
+    --brand-ink: #a8380d;
+    --brand-soft: #fff0e9;
+    --danger: #d92d20;
+    --danger-soft: #fdecea;
+    --ok: #0f7a56;
+    --ok-soft: #e7f6ef;
+    --radius-lg: 24px;
+    --radius: 18px;
+    --radius-sm: 12px;
+    --shadow-1: 0 1px 2px rgba(17, 18, 20, .05);
+    --shadow-2: 0 2px 4px rgba(17, 18, 20, .04), 0 14px 34px -22px rgba(17, 18, 20, .45);
+    --mono: "SFMono-Regular", "JetBrains Mono", ui-monospace, Menlo, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b0c10;
+      --surface: #13151b;
+      --surface-2: #1b1e26;
+      --surface-3: #242833;
+      --ink: #f4f4f3;
+      --ink-2: #d9dbe0;
+      --muted: #9aa1ae;
+      --line: #242835;
+      --brand: #ff6b42;
+      --brand-strong: #ff835f;
+      --brand-ink: #ffab90;
+      --brand-soft: rgba(255, 107, 66, .14);
+      --danger: #f97066;
+      --danger-soft: rgba(249, 112, 102, .15);
+      --ok: #4ade9f;
+      --ok-soft: rgba(74, 222, 159, .13);
+      --shadow-1: 0 1px 2px rgba(0, 0, 0, .5);
+      --shadow-2: 0 2px 4px rgba(0, 0, 0, .4), 0 18px 40px -26px rgba(0, 0, 0, .9);
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: calc(28px + env(safe-area-inset-bottom));
+  }
+  a { color: inherit; }
+
+  .shell { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+
+  /* ---------- top bar ---------- */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    backdrop-filter: saturate(180%) blur(16px);
+    -webkit-backdrop-filter: saturate(180%) blur(16px);
+    background: var(--bg);
+    background: color-mix(in srgb, var(--bg) 84%, transparent);
+    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  }
+  .topbar-in {
+    max-width: 1180px; margin: 0 auto; padding: 10px 16px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    font-size: 15px; font-weight: 800; letter-spacing: -.02em;
+    text-decoration: none; color: var(--ink); white-space: nowrap;
+  }
+  .brand-mark {
+    width: 26px; height: 26px; border-radius: 9px; flex-shrink: 0;
+    background: linear-gradient(150deg, var(--brand), #ff9a3d);
+    display: grid; place-items: center;
+    box-shadow: 0 4px 12px -4px rgba(255, 90, 31, .7);
+  }
+  .brand-mark svg { width: 15px; height: 15px; }
+  .nav { display: flex; gap: 2px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a {
+    font-size: 13px; font-weight: 600; color: var(--muted); text-decoration: none;
+    padding: 7px 11px; border-radius: 999px; white-space: nowrap;
+    transition: background .15s ease, color .15s ease;
+  }
+  .nav a:hover { color: var(--ink); background: var(--surface-2); }
+  .nav a[aria-current="page"] { color: var(--ink); background: var(--surface-2); }
+
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative; overflow: hidden;
+    margin-top: 16px; padding: 28px 22px;
+    border-radius: var(--radius-lg);
+    background:
+      radial-gradient(120% 130% at 100% 0%, rgba(255, 110, 60, .38) 0%, rgba(255, 110, 60, 0) 55%),
+      radial-gradient(90% 100% at 0% 100%, rgba(86, 108, 255, .22) 0%, rgba(86, 108, 255, 0) 60%),
+      linear-gradient(155deg, #14161d 0%, #101218 45%, #191109 100%);
+    color: #fff;
+    box-shadow: 0 30px 60px -40px rgba(17, 18, 20, .9);
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+    background-size: 34px 34px;
+    mask-image: radial-gradient(80% 80% at 80% 0%, #000 0%, transparent 75%);
+    -webkit-mask-image: radial-gradient(80% 80% at 80% 0%, #000 0%, transparent 75%);
+  }
+  .hero > * { position: relative; z-index: 1; }
+  .hero-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  .live {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 11.5px; font-weight: 700; letter-spacing: .01em;
+    color: #ffc4ad; background: rgba(255, 107, 66, .16);
+    border: 1px solid rgba(255, 130, 90, .3);
+    padding: 5px 11px; border-radius: 999px;
+  }
+  .live i {
+    width: 6px; height: 6px; border-radius: 50%; background: #ff6b42;
+    box-shadow: 0 0 0 0 rgba(255, 107, 66, .7);
+    animation: blink 2.2s ease-out infinite;
+  }
+  @keyframes blink {
+    0% { box-shadow: 0 0 0 0 rgba(255, 107, 66, .55); }
+    70% { box-shadow: 0 0 0 9px rgba(255, 107, 66, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 107, 66, 0); }
+  }
+  .hero-date {
+    margin-left: auto; font-family: var(--mono); font-size: 11.5px;
+    color: rgba(255, 255, 255, .55); letter-spacing: .02em;
+  }
+  .hero h1 {
+    font-size: clamp(22px, 5.2vw, 34px); line-height: 1.25;
+    font-weight: 800; letter-spacing: -.03em; margin-bottom: 8px;
+  }
+  .hero h1 em { font-style: normal; color: #ffb199; }
+  .hero-sub { font-size: 13.5px; color: rgba(255, 255, 255, .68); max-width: 46ch; }
+  .hero-actions { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 20px; }
+  .btn-bulk {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    flex: 1 1 260px; min-height: 46px; padding: 0 18px;
+    font-family: inherit; font-size: 13.5px; font-weight: 700; color: #fff;
+    background: linear-gradient(160deg, #ff6a31, #f04b12);
+    border: 1px solid rgba(255, 255, 255, .14); border-radius: 13px;
+    cursor: pointer; box-shadow: 0 12px 26px -14px rgba(255, 90, 31, .9);
+    transition: transform .14s ease, filter .14s ease;
+  }
+  .btn-bulk:hover { filter: brightness(1.05); }
+  .btn-bulk:active { transform: scale(.985); }
+  .btn-hero-ghost {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    min-height: 46px; padding: 0 16px;
+    font-size: 13px; font-weight: 700; color: rgba(255, 255, 255, .82);
+    background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .14);
+    border-radius: 13px; text-decoration: none;
+    transition: background .15s ease;
+  }
+  .btn-hero-ghost:hover { background: rgba(255, 255, 255, .12); }
+
+  /* ---------- stat chips ---------- */
+  .stats {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px; margin-top: 12px;
+  }
+  @media (min-width: 720px) { .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .stat {
+    font-family: inherit; text-align: left; cursor: pointer;
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 14px 15px;
+    box-shadow: var(--shadow-1);
+    transition: border-color .15s ease, transform .15s ease, background .15s ease;
+  }
+  .stat:hover { transform: translateY(-1px); border-color: var(--surface-3); }
+  .stat-label {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 600; color: var(--muted);
+  }
+  .stat-num {
+    margin-top: 6px; display: flex; align-items: baseline; gap: 3px;
+    font-family: var(--mono); font-size: 24px; font-weight: 800;
+    letter-spacing: -.03em; color: var(--ink);
+  }
+  .stat-num small { font-family: inherit; font-size: 11.5px; font-weight: 600; color: var(--muted); }
+  .stat[aria-pressed="true"] {
+    border-color: var(--brand);
+    border-color: color-mix(in srgb, var(--brand) 55%, var(--line));
+    background: var(--brand-soft);
+  }
+  .stat[aria-pressed="true"] .stat-num { color: var(--brand-ink); }
+  .stat.is-urgent .stat-num { color: var(--danger); }
+
+  /* ---------- toolbar ---------- */
+  .toolbar { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+  .search-wrap { position: relative; display: flex; align-items: center; }
+  .search-wrap svg {
+    position: absolute; left: 15px; width: 16px; height: 16px;
+    color: var(--muted); pointer-events: none;
+  }
+  #search {
+    width: 100%; min-height: 48px; padding: 0 44px 0 42px;
+    font-family: inherit; font-size: 14px; color: var(--ink);
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 14px; box-shadow: var(--shadow-1);
+    transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  #search::placeholder { color: var(--muted); }
+  #search:focus {
+    outline: none;
+    border-color: var(--brand);
+    border-color: color-mix(in srgb, var(--brand) 55%, var(--line));
+    box-shadow: 0 0 0 4px rgba(255, 90, 31, .14);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 14%, transparent);
+  }
+  .search-clear {
+    position: absolute; right: 8px; width: 30px; height: 30px;
+    display: none; place-items: center;
+    background: var(--surface-2); border: 0; border-radius: 9px;
+    color: var(--muted); font-size: 14px; cursor: pointer;
+  }
+  .search-wrap.has-value .search-clear { display: grid; }
+
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px;
+    font-family: inherit; font-size: 13px; font-weight: 650; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--line);
+    padding: 9px 14px; border-radius: 999px; cursor: pointer;
+    transition: all .15s ease; white-space: nowrap;
+  }
+  .chip:hover { color: var(--ink); border-color: var(--surface-3); }
+  .chip[aria-pressed="true"] {
+    background: var(--ink); color: var(--bg); border-color: var(--ink);
+  }
+  .chip .n { font-family: var(--mono); font-size: 11px; opacity: .7; }
+
+  .progress-row {
+    display: flex; align-items: center; gap: 12px;
+    margin: 16px 0 12px; font-size: 12.5px; color: var(--muted);
+  }
+  .progress-track {
+    flex: 1; height: 7px; border-radius: 999px; overflow: hidden;
+    background: var(--surface-3);
+  }
+  .progress-fill {
+    height: 100%; width: 0%; border-radius: 999px;
+    background: linear-gradient(90deg, var(--brand), #ffa066);
+    transition: width .35s cubic-bezier(.4, 0, .2, 1);
+  }
+  .progress-row b { font-family: var(--mono); color: var(--ink); font-weight: 700; }
+
+  .result-line {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 10px; margin-bottom: 10px;
+  }
+  .result-line h2 { font-size: 15px; font-weight: 800; letter-spacing: -.02em; }
+  .result-line span { font-size: 12px; color: var(--muted); font-family: var(--mono); }
+
+  /* ---------- grid & cards ---------- */
+  .grid { display: grid; grid-template-columns: 1fr; gap: 13px; }
+  @media (min-width: 700px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; } }
+  @media (min-width: 1040px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+  .card {
+    position: relative; display: flex; flex-direction: column; gap: 12px;
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 17px;
+    box-shadow: var(--shadow-1);
+    transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease, opacity .2s ease;
+  }
+  .card:hover { transform: translateY(-2px); box-shadow: var(--shadow-2); }
+  .card.is-new {
+    border-color: #f0bda8;
+    border-color: color-mix(in srgb, var(--brand) 38%, var(--line));
+  }
+  .card.is-urgent::before {
+    content: ""; position: absolute; left: 0; top: 16px; bottom: 16px; width: 3px;
+    border-radius: 0 3px 3px 0; background: var(--danger);
+  }
+  .card.done { opacity: .5; }
+  .card.done:hover { opacity: .75; }
+
+  .card-top { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-family: var(--mono); font-size: 11px; font-weight: 800; letter-spacing: -.01em;
+    padding: 4px 8px; border-radius: 7px;
+    background: var(--surface-2); color: var(--ink-2);
+  }
+  .badge.urgent { background: var(--danger-soft); color: var(--danger); }
+  .badge.new { background: var(--brand); color: #fff; letter-spacing: .06em; font-size: 10px; }
+  .badge.cat { margin-left: auto; background: transparent; color: var(--muted); font-family: inherit; font-weight: 650; font-size: 11.5px; }
+  .badge.cat.quiz { color: var(--brand-ink); background: var(--brand-soft); padding: 4px 8px; border-radius: 7px; }
+
+  .card-title { font-size: 15.5px; font-weight: 750; letter-spacing: -.02em; line-height: 1.4; }
+  .card-source { font-size: 11.5px; color: var(--muted); font-weight: 550; margin-top: -6px; }
+  .prize {
+    display: inline-block; font-size: 13px; font-weight: 700; line-height: 1.45;
+    color: var(--brand-ink); background: var(--brand-soft);
+    padding: 8px 11px; border-radius: 10px;
+  }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 11px; font-weight: 600; color: var(--muted);
+    background: var(--surface-2); padding: 4px 8px; border-radius: 7px;
+  }
+  .hint {
+    display: flex; align-items: center; gap: 9px;
+    background: var(--surface-2); border: 1px dashed var(--line);
+    border-radius: 11px; padding: 9px 10px;
+  }
+  .hint-ico { flex-shrink: 0; font-size: 13px; }
+  .hint-text {
+    flex: 1; min-width: 0; font-size: 12.5px; font-weight: 650; color: var(--ink-2);
+    line-height: 1.45;
+  }
+  .btn-copy {
+    flex-shrink: 0; font-family: inherit; font-size: 11.5px; font-weight: 700;
+    color: var(--brand-ink); background: var(--surface);
+    border: 1px solid var(--line);
+    border: 1px solid color-mix(in srgb, var(--brand) 40%, var(--line));
+    border-radius: 8px; padding: 6px 9px; cursor: pointer;
+    transition: background .15s ease, color .15s ease;
+  }
+  .btn-copy:hover { background: var(--brand-soft); }
+  .btn-copy.copied {
+    background: var(--ok-soft); color: var(--ok);
+    border-color: var(--ok);
+    border-color: color-mix(in srgb, var(--ok) 35%, var(--line));
+  }
+
+  .card-actions { display: flex; align-items: center; gap: 7px; margin-top: auto; }
+  .btn-go {
+    flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    min-height: 42px; padding: 0 12px;
+    font-size: 13px; font-weight: 700; text-decoration: none;
+    color: var(--bg); background: var(--ink); border-radius: 11px;
+    transition: opacity .15s ease, transform .12s ease;
+  }
+  .btn-go:hover { opacity: .9; }
+  .btn-go:active { transform: scale(.985); }
+  .btn-ai {
+    flex-shrink: 0; display: inline-grid; place-items: center;
+    width: 42px; height: 42px; font-size: 15px;
+    background: var(--surface-2); color: var(--ink-2);
+    border: 1px solid var(--line); border-radius: 11px; cursor: pointer;
+    transition: background .15s ease, border-color .15s ease;
+  }
+  .btn-ai:hover { background: var(--surface-3); }
+  .btn-check {
+    flex-shrink: 0; display: inline-grid; place-items: center;
+    width: 42px; height: 42px; font-size: 15px; line-height: 1;
+    background: var(--surface); color: var(--muted);
+    border: 1px solid var(--line); border-radius: 11px; cursor: pointer;
+    transition: all .15s ease;
+  }
+  .btn-check:hover { border-color: var(--surface-3); color: var(--ink); }
+  .card.done .btn-check {
+    background: var(--ok-soft); color: var(--ok);
+    border-color: var(--ok);
+    border-color: color-mix(in srgb, var(--ok) 40%, var(--line));
+  }
+
+  .empty {
+    grid-column: 1 / -1; text-align: center; padding: 46px 20px;
+    background: var(--surface); border: 1px dashed var(--line);
+    border-radius: var(--radius); color: var(--muted); font-size: 13.5px;
+  }
+  .empty b { display: block; color: var(--ink); font-size: 15px; margin-bottom: 6px; }
+
+  /* ---------- picks ---------- */
+  .picks { margin-top: 40px; }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .section-head h2 { font-size: 17px; font-weight: 800; letter-spacing: -.02em; }
+  .section-head h2 span { color: var(--brand); }
+  .section-head p { font-size: 12px; color: var(--muted); }
+  .picks-grid { display: grid; grid-template-columns: 1fr; gap: 11px; }
+  @media (min-width: 560px) { .picks-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1040px) { .picks-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .pick {
+    display: flex; flex-direction: column; gap: 10px;
+    padding: 12px; text-decoration: none; color: var(--ink);
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); box-shadow: var(--shadow-1);
+    transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+  }
+  .pick:hover { transform: translateY(-2px); box-shadow: var(--shadow-2); border-color: var(--surface-3); }
+  .pick-media {
+    width: 100%; aspect-ratio: 1 / 1; border-radius: 13px; overflow: hidden;
+    background: var(--surface-2); display: block;
+  }
+  .pick-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pick-body { display: flex; flex-direction: column; gap: 5px; flex: 1; }
+  .pick-kicker { font-size: 10.5px; font-weight: 750; letter-spacing: .04em; color: var(--brand-ink); text-transform: uppercase; }
+  .pick-name {
+    font-size: 13px; font-weight: 700; line-height: 1.4; letter-spacing: -.01em;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .pick-price { font-family: var(--mono); font-size: 15px; font-weight: 800; letter-spacing: -.02em; }
+  .pick-price small { font-family: inherit; font-size: 11px; font-weight: 600; color: var(--muted); margin-left: 3px; }
+  .pick-cta {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 4px; font-size: 12px; font-weight: 700; color: var(--brand);
+  }
+  .affiliate-notice {
+    margin-top: 12px; font-size: 11.5px; line-height: 1.6; color: var(--muted);
+    background: var(--surface-2); border-radius: 12px; padding: 11px 13px;
+  }
+
+  /* ---------- footer ---------- */
+  .site-footer {
+    margin-top: 38px; padding-top: 20px; border-top: 1px solid var(--line);
+    font-size: 12px; color: var(--muted); line-height: 1.7;
+  }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 4px 16px; font-weight: 700; margin-bottom: 12px; font-size: 12.5px; }
+  .foot-links a { color: var(--ink-2); text-decoration: none; }
+  .foot-links a:hover { color: var(--brand); }
+  .site-footer p + p { margin-top: 5px; }
+  .copy { margin-top: 14px; font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: .01em; }
+
+  /* ---------- toast ---------- */
+  .toast {
+    position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 14px);
+    background: var(--ink); color: var(--bg);
+    font-size: 13px; font-weight: 700; padding: 11px 17px; border-radius: 999px;
+    box-shadow: 0 14px 30px -12px rgba(0, 0, 0, .5);
+    opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease;
+    z-index: 90; max-width: calc(100vw - 40px); text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------- modal ---------- */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(6, 7, 10, .58); backdrop-filter: blur(3px);
+    display: none; align-items: flex-end; justify-content: center;
+    padding: 16px; padding-bottom: calc(16px + env(safe-area-inset-bottom));
+  }
+  .modal-backdrop.open { display: flex; }
+  @media (min-width: 700px) { .modal-backdrop { align-items: center; } }
+  .modal-sheet {
+    width: 100%; max-width: 540px; background: var(--surface);
+    border: 1px solid var(--line); border-radius: 20px; padding: 18px;
+    box-shadow: 0 26px 60px -20px rgba(0, 0, 0, .55);
+    animation: sheet .2s ease-out;
+  }
+  @keyframes sheet { from { transform: translateY(10px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+  .modal-title { font-size: 15px; font-weight: 800; letter-spacing: -.02em; }
+  .modal-close {
+    font-family: inherit; font-size: 12.5px; font-weight: 700; color: var(--ink-2);
+    background: var(--surface-2); border: 0; border-radius: 9px; padding: 7px 12px; cursor: pointer;
+  }
+  .modal-hint { font-size: 12px; font-weight: 650; color: var(--brand-ink); margin-bottom: 9px; }
+  .modal-count { display: none; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+  .copy-box {
+    width: 100%; max-height: 280px; overflow-y: auto;
+    background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 13px; font-size: 12.5px; line-height: 1.6;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+    white-space: pre-wrap; user-select: text; -webkit-user-select: text;
+  }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9" opacity=".35"></circle>
+          <path d="M12 7v5l3.5 2.2"></path>
+        </svg>
+      </span>
+      오늘의 공짜 레이더
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html" aria-current="page">오늘의 이벤트</a>
+      <a href="guide.html">당첨 가이드</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="privacy.html">개인정보</a>
+    </nav>
+  </div>
+</header>
+
+<main class="shell">
+  <section class="hero">
+    <div class="hero-top">
+      <span class="live"><i></i>매일 18:30 자동 업데이트</span>
+      <span class="hero-date" id="hero-date">2026.12.16 기준</span>
+    </div>
+    <h1>로그인 없이 <em>1분 컷</em>,<br />오늘 챙길 공짜만 모았습니다</h1>
+    <p class="hero-sub">공공기관·기업 공식 채널의 무료 기프티콘 이벤트를 검증해 카드로 정리합니다. 퀴즈 정답은 복사 버튼 한 번이면 끝.</p>
+    <div class="hero-actions">
+      <button class="btn-bulk" type="button" onclick="copyAllForPickle()">
+        🤖 미완료 전부 AI 비서에게 시키기
+      </button>
+      <a class="btn-hero-ghost" href="guide.html">당첨 확률 높이는 법 →</a>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="요약">
+    <button class="stat" type="button" data-cat="all" aria-pressed="true">
+      <span class="stat-label">전체 이벤트</span>
+      <span class="stat-num" id="stat-all">0<small>건</small></span>
+    </button>
+    <button class="stat is-urgent" type="button" data-cat="dday" aria-pressed="false">
+      <span class="stat-label">오늘 마감</span>
+      <span class="stat-num" id="stat-dday">0<small>건</small></span>
+    </button>
+    <button class="stat" type="button" data-cat="quiz" aria-pressed="false">
+      <span class="stat-label">퀴즈</span>
+      <span class="stat-num" id="stat-quiz">0<small>건</small></span>
+    </button>
+    <button class="stat" type="button" data-cat="survey" aria-pressed="false">
+      <span class="stat-label">설문</span>
+      <span class="stat-num" id="stat-survey">0<small>건</small></span>
+    </button>
+  </section>
+
+  <div class="toolbar">
+    <div class="search-wrap" id="search-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.6-3.6"></path>
+      </svg>
+      <input id="search" type="search" inputmode="search" autocomplete="off" placeholder="기관·이벤트·경품으로 검색 (예: 국민연금, 커피)" aria-label="이벤트 검색" />
+      <button class="search-clear" type="button" id="search-clear" aria-label="검색어 지우기">✕</button>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="필터">
+      <button class="chip" type="button" data-quick="todo" aria-pressed="false">미완료만 <span class="n" id="n-todo"></span></button>
+      <button class="chip" type="button" data-quick="today" aria-pressed="false">오늘 추가 <span class="n" id="n-today"></span></button>
+      <button class="chip" type="button" data-quick="hint" aria-pressed="false">정답 있는 것 <span class="n" id="n-hint"></span></button>
+      <button class="chip" type="button" data-quick="quick" aria-pressed="false">1분 컷</button>
+    </div>
+  </div>
+
+  <div class="progress-row">
+    <span>오늘 <b id="p-done">0</b>/<b id="p-total">0</b> 완료</span>
+    <div class="progress-track" role="progressbar" aria-label="완료 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><div class="progress-fill" id="progress-fill"></div></div>
+    <span><b id="p-left">0</b>건 남음</span>
+  </div>
+
+  <div class="result-line">
+    <h2 id="list-title">전체 이벤트</h2>
+    <span id="list-count"></span>
+  </div>
+
+  <div class="grid" id="list"></div>
+
+  <section class="picks">
+    <div class="section-head">
+      <h2>오늘의 <span>생활 꿀템</span></h2>
+      <p>응모하고 오는 길에 챙겨두기 좋은 것들</p>
+    </div>
+    <div class="picks-grid">
+      <a class="pick" href="https://link.coupang.com/a/jw62X9g8TQ" target="_blank" rel="noopener sponsored">
+        <span class="pick-media"><img src="https://img4a.coupangcdn.com/image/retail/images/239020931555227-00946862-808e-4606-9b89-4b1e82271067.jpg" alt="곰곰 아메리카노 다크로스트" loading="lazy" /></span>
+        <span class="pick-body">
+          <span class="pick-kicker">COFFEE</span>
+          <span class="pick-name">곰곰 아메리카노 다크로스트</span>
+          <span class="pick-price">10,570<small>원</small></span>
+          <span class="pick-cta">쿠팡에서 보기 <span aria-hidden="true">↗</span></span>
+        </span>
+      </a>
+      <a class="pick" href="https://link.coupang.com/a/jw62YcrAdg" target="_blank" rel="noopener sponsored">
+        <span class="pick-media"><img src="https://image2.coupangcdn.com/image/retail/images/44344613265746-312dd5ae-8844-4536-80c8-4110a24dd8c8.jpg" alt="코멧 오리지널 유아용 아기물티슈 캡형" loading="lazy" /></span>
+        <span class="pick-body">
+          <span class="pick-kicker">WIPES</span>
+          <span class="pick-name">코멧 오리지널 유아용 아기물티슈 캡형</span>
+          <span class="pick-price">10,890<small>원</small></span>
+          <span class="pick-cta">쿠팡에서 보기 <span aria-hidden="true">↗</span></span>
+        </span>
+      </a>
+      <a class="pick" href="https://link.coupang.com/a/jw62YgnIrI" target="_blank" rel="noopener sponsored">
+        <span class="pick-media"><img src="https://img3a.coupangcdn.com/image/retail/images/57158726844058-5f532d39-0cbe-4379-ac54-9f6c2593b978.jpg" alt="액츠 퍼펙트 실내건조 액상세제" loading="lazy" /></span>
+        <span class="pick-body">
+          <span class="pick-kicker">LAUNDRY</span>
+          <span class="pick-name">액츠 퍼펙트 실내건조 프레시 플로럴향 액상세제</span>
+          <span class="pick-price">10,900<small>원</small></span>
+          <span class="pick-cta">쿠팡에서 보기 <span aria-hidden="true">↗</span></span>
+        </span>
+      </a>
+      <a class="pick" href="https://link.coupang.com/a/jw62YjC0fk" target="_blank" rel="noopener sponsored">
+        <span class="pick-media"><img src="https://img1c.coupangcdn.com/image/retail/images/321962482973646-fa49273e-d28e-4eef-82de-686e60511b26.jpg" alt="크리넥스 100%순면 페이스타올" loading="lazy" /></span>
+        <span class="pick-body">
+          <span class="pick-kicker">DAILY</span>
+          <span class="pick-name">크리넥스 100%순면 피부에순한 페이스타올</span>
+          <span class="pick-price">8,000<small>원</small></span>
+          <span class="pick-cta">쿠팡에서 보기 <span aria-hidden="true">↗</span></span>
+        </span>
+      </a>
+    </div>
+    <p class="affiliate-notice">
+      가격은 2026년 12월 16일 쿠팡 골드박스 기준이며 판매처 사정에 따라 달라질 수 있습니다.
+      이 사이트는 <strong>쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</strong>
+      구매 가격은 달라지지 않습니다.
+    </p>
+  </section>
+
+  <footer class="site-footer">
+    <div class="foot-links">
+      <a href="index.html">오늘의 이벤트</a>
+      <a href="guide.html">당첨 가이드</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </div>
+    <p>오늘의 공짜 레이더는 공공기관·공식 채널의 무료 이벤트를 매일 18:30에 정리해 안내합니다. 당첨을 보장하지 않으며, 이벤트 조건과 결과는 각 원문 공지를 따릅니다.</p>
+    <p>이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <p class="copy">© 2026 오늘의 공짜 레이더</p>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-backdrop" id="copy-modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <div class="modal-title" id="modal-title">🤖 AI 비서에게 복붙해서 시키기</div>
+      <button class="modal-close" type="button" onclick="closeModal()">닫기</button>
+    </div>
+    <div class="modal-count" id="modal-count"></div>
+    <div class="modal-hint" id="modal-hint">아래 글을 꾹 눌러 복사한 뒤 AI 채팅창에 붙여넣으세요.</div>
+    <div class="copy-box" id="copy-box"></div>
+  </div>
+</div>
+
+<script>
+const EVENTS = [
+      {
+        id: "ev_nculture",
+        addedAt: "2026-12-16",
+        title: "2026 지역N문화 만족도 조사",
+        source: "지역N문화 · Google Form",
+        prize: "☕ 이디야 아메리카노 100명 · 🎁 카톡 3만원권 10명",
+        dday: "D-DAY",
+        urgent: true,
+        category: "quick",
+        tags: ["로그인 X", "오늘 마감", "5단계 설문"],
+        url: "https://forms.gle/muEPYC9Xp81wTVfB8"
+      },
+      {
+        id: "ev_ktc",
+        addedAt: "2026-12-16",
+        title: "산업통상부 무역위원회 홈페이지 만족도 설문",
+        source: "산업통상부 무역위원회 · 설문",
+        prize: "🎁 모바일 상품권 1만원 150명",
+        dday: "D-2",
+        urgent: true,
+        category: "quick",
+        tags: ["로그인 X", "약 6분 설문"],
+        url: "https://survey.panel.co.kr/156658"
+      },
+      {
+        id: "ev_ewha",
+        addedAt: "2026-12-16",
+        title: "이화여대 중앙도서관 공간 선호·만족도 조사",
+        source: "이화여대 중앙도서관 · Microsoft Forms",
+        prize: "☕ 커피 기프티콘 100명 · 🍗 치킨 10명",
+        dday: "D-2",
+        urgent: true,
+        category: "quick",
+        tags: ["로그인 X", "약 7분 설문", "12/18 오전 9시 마감"],
+        url: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=o85MYYNX1k2UsHYT9oR3fn-FMYNMmBtDmLku5-y5A_1UQ0xNVVIyVk1YQkNYVkQzOFhHWUtBSlBOTy4u"
+      },
+      {
+        id: "ev_genderfam",
+        addedAt: "2026-12-16",
+        title: "성평등가족부 2026 대표 누리집 이용 만족도 조사",
+        source: "성평등가족부 · Google Form",
+        prize: "💳 커피·제과 상품권 1만원 300명",
+        dday: "D-4",
+        urgent: false,
+        category: "quick",
+        tags: ["로그인 X", "단일 페이지 설문"],
+        url: "https://forms.gle/qBqAYrDdLrEm7ANK9"
+      },
+      {
+        id: "ev_bucheonpay",
+        addedAt: "2026-12-16",
+        title: "부천시 생생부천 「부천페이」 캐시백 퀴즈",
+        source: "부천시 생생부천 · 네이버폼",
+        prize: "☕ 아메리카노 100명",
+        dday: "D-4",
+        urgent: false,
+        category: "quiz",
+        tags: ["로그인 X", "퀴즈 2문항 + 설문"],
+        hint: "정답: 2027년 1월 6일 · 쓴 만큼 혜택, 실시간 캐시백 지급",
+        url: "https://form.naver.com/response/7f6ZRebqA34"
+      },
+      {
+        id: "ev_eqquiz",
+        addedAt: "2026-12-16",
+        title: "행정안전부 지진안전 12월 OX 퀴즈",
+        source: "행정안전부 지진안전 · Google Form",
+        prize: "🎁 모바일 상품권 5,000원 30명",
+        dday: "D-6",
+        urgent: false,
+        category: "quiz",
+        tags: ["로그인 X", "OX 3문항"],
+        hint: "정답: O · X · O",
+        url: "https://forms.gle/3VBYRpbVJTVwHKQz6"
+      },
+      {
+        id: "ev_nps_choseong",
+        addedAt: "2026-12-16",
+        title: "국민연금 웹진 206호 초성 퀴즈",
+        source: "국민연금공단 · 네이버폼",
+        prize: "☕ 커피 기프티콘 15명",
+        dday: "D-9",
+        urgent: false,
+        category: "quiz",
+        tags: ["로그인 X", "초성 퀴즈"],
+        hint: "정답: 치매안심재산관리서비스",
+        url: "https://form.naver.com/response/85CTF0wqK8r"
+      },
+      {
+        id: "ev_donggu",
+        addedAt: "2026-12-15",
+        title: "2026 대구 동구 SNS 만족도 조사",
+        source: "대구 동구청 · 네이버폼",
+        prize: "☕ 스타벅스 커피 100명",
+        dday: "D-DAY",
+        urgent: true,
+        category: "quick",
+        tags: ["로그인 X", "기타 지역 선택 가능", "25문항"],
+        url: "https://form.naver.com/response/GhwLDjRGJCO"
+      },
+
+      {
+        id: "ev_seocho",
+        addedAt: "2026-12-15",
+        title: "서초구 12월호 통계 OX 퀴즈",
+        source: "서초구 · 네이버폼",
+        prize: "☕ 커피 기프티콘",
+        dday: "D-2",
+        urgent: true,
+        category: "quiz",
+        tags: ["로그인 X", "OX 2문항"],
+        hint: "정답: ① O · ② X",
+        url: "https://form.naver.com/response/85YnVNpouhk"
+      },
+
+      {
+        id: "ev_ggcouncil",
+        addedAt: "2026-12-15",
+        title: "경기도의회 홈페이지 만족도 설문조사",
+        source: "경기도의회 · 네이버폼",
+        prize: "☕ 커피 기프티콘 100명",
+        dday: "D-2",
+        urgent: true,
+        category: "quick",
+        tags: ["로그인 X", "8단계 설문"],
+        url: "https://form.naver.com/response/JW5aCRYrKp9"
+      },
+
+      {
+        id: "ev_kinf",
+        addedAt: "2026-12-15",
+        title: "한국원자력환경공단 2차 누리집 만족도 조사",
+        source: "한국원자력환경공단 · 네이버폼",
+        prize: "☕ 투썸 아메리카노 100명",
+        dday: "D-2",
+        urgent: true,
+        category: "quick",
+        tags: ["로그인 X", "10단계 설문"],
+        url: "https://form.naver.com/response/F4WAPuqiNFq"
+      },
+
+      {
+        id: "ev_daedeok",
+        addedAt: "2026-12-15",
+        title: "대덕라이프 263호 십자말풀이",
+        source: "대전 대덕구 · 네이버폼",
+        prize: "🎁 모바일 기프티콘",
+        dday: "D-4",
+        urgent: false,
+        category: "quiz",
+        tags: ["로그인 X", "십자말 10칸"],
+        hint: "가로 ①눈꽃 ②연말정산 ③붕어빵 ④들말두레소리 ⑤곶감 · 세로 ①눈사람 ②지정석 ③어린이 ④보건소 ⑤감탄사",
+        url: "https://form.naver.com/response/6bPFs7yGQOI"
+      },
+
+      {
+        id: "ev_namwon",
+        addedAt: "2026-12-15",
+        title: "2026 남원 IC 명칭 변경 시민 의견 수렴",
+        source: "남원시 · Google Form",
+        prize: "🛍️ 다이소 5천원 55명 · ☕ 메가커피 100명",
+        dday: "D-5",
+        urgent: false,
+        category: "other",
+        tags: ["로그인 X", "찬성·반대 투표", "타지역 거주 OK"],
+        url: "https://docs.google.com/forms/d/e/1FAIpQLSfBu5zyvQTdu1umH9byqRknjWbYyJOuUHhq6Mm-Q6PMef2qoA/viewform"
+      },
+
+      {
+        id: "ev_hamkke",
+        addedAt: "2026-12-15",
+        title: "2026년 함께학교 이용자 만족도 조사",
+        source: "함께학교 · Google Form",
+        prize: "🏪 편의점 5천원 100명",
+        dday: "D-5",
+        urgent: false,
+        category: "quick",
+        tags: ["로그인 X", "회원 유형 '일반'", "휴대폰만 입력"],
+        url: "https://docs.google.com/forms/d/e/1FAIpQLSdN4V48Uu7FZbzPlMogxyxXrI4RCx31qIGQZ5ve9L1_ZxNAsw/viewform"
+      },
+
+      {
+        id: "ev_kepco",
+        addedAt: "2026-12-15",
+        title: "한전 「전력을 다해 맞혀라」 전력퀴즈 2차",
+        source: "한국전력공사 · 공식웹",
+        prize: "☕ 투썸 아메리카노 100명",
+        dday: "D-15",
+        urgent: false,
+        category: "quiz",
+        tags: ["로그인 X", "객관식 3문항"],
+        hint: "정답: ② 11년 · ① 약 9분 · ③ 혁신상 5관왕",
+        url: "https://kepcoquiz.kr/"
+      },
+
+      {
+        id: "ev_bpa",
+        addedAt: "2026-12-15",
+        title: "부산항만공사 2026 부산항 10대 성과 투표",
+        source: "부산항만공사 · Google Form",
+        prize: "☕ 커피 상품권 100명",
+        dday: "D-DAY",
+        urgent: true,
+        category: "quick",
+        tags: ["로그인 X", "3개 선택", "공공기관"],
+        url: "https://docs.google.com/forms/d/e/1FAIpQLSdCVtpL0UHIppmQTRVuVyz4v3RgSk8lBS0HICWlIVL49G47-Q/viewform"
+      },
+
+      {
+        id: "ev_tp",
+        addedAt: "2026-12-14",
+        title: "사학연금 2026 홍보성과측정 설문",
+        source: "사학연금 · Google Form",
+        prize: "☕ 투썸 아메리카노 300명",
+        dday: "D-DAY",
+        urgent: true,
+        category: "quick",
+        tags: ["로그인 X", "1분 컷", "마케팅 동의 불필요"],
+        url: "https://docs.google.com/forms/d/e/1FAIpQLSchg0pcHMCJ8rLQErYIEv589vYx5GoSiDFPvHejoCz1wIy0BQ/viewform"
+      },
+
+      {
+        id: "ev_kiet",
+        addedAt: "2026-12-14",
+        title: "산업연구원(KIET) 홈페이지 만족도 조사",
+        source: "산업연구원 · Google Form",
+        prize: "🥤 음료 모바일쿠폰 50명",
+        dday: "D-DAY",
+        urgent: true,
+        category: "quick",
+        tags: ["로그인 X", "1분 컷", "공공기관"],
+        url: "https://docs.google.com/forms/d/e/1FAIpQLSepWVP2pp28ewURFFATHQcGavi7hbooYWSwwS_U29jJQtJbAQ/viewform"
+      },
+
+      {
+        id: "ev_nps_onair",
+        addedAt: "2026-12-15",
+        title: "국민연금 새 단장 기념 초성 퀴즈",
+        source: "국민연금공단 · 네이버폼",
+        prize: "🛍️ 다이소 5천원권 60명",
+        dday: "D-1",
+        urgent: true,
+        category: "quiz",
+        tags: ["로그인 X", "초성 한 글자"],
+        hint: "정답: 온에어",
+        url: "https://form.naver.com/response/Gnh9pnSDruM"
+      },
+
+      {
+        id: "ev_tt",
+        addedAt: "2026-12-14",
+        title: "조세심판원 2026 우수심판례 대국민 투표",
+        source: "조세심판원 · 네이버폼",
+        prize: "💰 50만 원 · 교보 5만 · 네이버페이 1만",
+        dday: "D-1",
+        urgent: false,
+        category: "other",
+        tags: ["로그인 X", "이유 100자 이상"],
+        url: "https://form.naver.com/response/Ab8mFY6c0tH"
+      },
+
+      {
+        id: "ev_vk",
+        addedAt: "2026-12-15",
+        title: "영상물등급위원회 「우리 가족 미디어 서약」 설문",
+        source: "영상물등급위원회 · Google Form",
+        prize: "💳 네이버페이 1만원 206명",
+        dday: "D-2",
+        urgent: true,
+        category: "quick",
+        tags: ["로그인 X", "7단계 설문"],
+        url: "https://docs.google.com/forms/d/e/1FAIpQLScEnR5A2K11BbPC6IqS9OUfgIMxGrkosXcUm49Gj2ADoSOdug/viewform"
+      },
+
+      {
+        id: "ev_seoul10",
+        addedAt: "2026-12-15",
+        title: "서울시 10대 뉴스 투표",
+        source: "서울시 · 다음 캠페인",
+        prize: "🍗 치킨·커피 기프티콘 350명",
+        dday: "D-2",
+        urgent: true,
+        category: "quick",
+        tags: ["로그인 X", "성별·연령 선택", "정책 3개 선택"],
+        url: "https://campaign.daum-kg.net/2026seoulnews/"
+      },
+
+      {
+        id: "ev_kinac",
+        addedAt: "2026-12-15",
+        title: "KINAC 뉴스레터 만족도 설문",
+        source: "한국원자력통제기술원 · 네이버폼",
+        prize: "🎁 BHC·교보·네이버페이 70명",
+        dday: "D-2",
+        urgent: false,
+        category: "quick",
+        tags: ["로그인 X", "객관식 11문항"],
+        url: "https://form.naver.com/response/8K10AYdT4q"
+      },
+
+      {
+        id: "ev_arte",
+        addedAt: "2026-12-14",
+        title: "arte라이브러리 디지털도서관 만족도 조사",
+        source: "한국문화예술위원회 · 네이버폼",
+        prize: "☕ 메가커피 · 네이버페이 165명",
+        dday: "D-2",
+        urgent: false,
+        category: "quick",
+        tags: ["로그인 X", "1분 컷"],
+        url: "https://form.naver.com/response/GBYgnFB5Gql"
+      },
+
+      {
+        id: "ev_jobworld",
+        addedAt: "2026-12-14",
+        title: "한국잡월드 2026 누리집 만족도 조사",
+        source: "한국잡월드 · Google Form",
+        prize: "🛍️ 올리브영 2만 원권 30명",
+        dday: "D-4",
+        urgent: false,
+        category: "quick",
+        tags: ["로그인 X", "1분 컷"],
+        url: "https://docs.google.com/forms/d/e/1FAIpQLSe9W_TFhpwSO7SP9OE5DnK8O9bmBKIshc4BiREwvV8GdbrYbg/viewform"
+      },
+
+      {
+        id: "ev_gangwon",
+        addedAt: "2026-12-15",
+        title: "강원도 「2027 정미년, 강원도에 바란다」",
+        source: "강원특별자치도 · 네이버폼",
+        prize: "🎫 강원더몰 3만·1만·치킨 41명",
+        dday: "D-4",
+        urgent: false,
+        category: "other",
+        tags: ["로그인 X", "강원 도민 대상", "거주 시·군 선택"],
+        url: "https://form.naver.com/response/16Lc6DKwgBD"
+      },
+
+      {
+        id: "ev_mois",
+        addedAt: "2026-12-14",
+        title: "행안부×다음 「사회연대경제」 능력고사",
+        source: "행정안전부 · 다음 캠페인",
+        prize: "🍗 BBQ · 도미노피자 · BHC · 커피 360명",
+        dday: "D-4",
+        urgent: false,
+        category: "quiz",
+        tags: ["1인 3회 참여"],
+        hint: "정답: 4 · 2 · 3 · 1 · 2",
+        url: "https://campaign.daum-kg.net/2026sse/"
+      },
+
+      {
+        id: "ev_media",
+        addedAt: "2026-12-14",
+        title: "방송통계포털 12월 OX 퀴즈",
+        source: "정보통신정책연구원 · 공식웹",
+        prize: "🎁 신세계 3만 · 치킨 · 커피 204명",
+        dday: "D-5",
+        urgent: false,
+        category: "quiz",
+        tags: ["로그인 X", "12/23 발표"],
+        hint: "정답: O",
+        url: "https://www.mediastat.or.kr/kor/event/EventPage.html"
+      },
+
+      {
+        id: "ev_seoulmetro",
+        addedAt: "2026-12-15",
+        title: "서울교통공사 배려석·배려문화 설문",
+        source: "서울교통공사 · 네이버폼",
+        prize: "🛍️ 올리브영 5천원권 50명",
+        dday: "D-5",
+        urgent: false,
+        category: "quick",
+        tags: ["로그인 X", "객관식 9문항"],
+        url: "https://form.naver.com/response/ILvbAn4zlZu"
+      },
+
+      {
+        id: "ev_donghak",
+        addedAt: "2026-12-15",
+        title: "동학농민혁명기념재단 소식지 「녹두꽃」 설문",
+        source: "동학농민혁명기념재단 · 네이버폼",
+        prize: "🍔 맘스터치 15명",
+        dday: "D-9",
+        urgent: false,
+        category: "quick",
+        tags: ["로그인 X", "4단계 설문"],
+        url: "https://form.naver.com/response/E0yiMdrUazm"
+      },
+
+      {
+        id: "ev_nps_webzine",
+        addedAt: "2026-12-15",
+        title: "국민연금 웹진 206호 OX 퀴즈",
+        source: "국민연금공단 · 네이버폼",
+        prize: "🏪 편의점 기프티콘 15명",
+        dday: "D-15",
+        urgent: false,
+        category: "quiz",
+        tags: ["로그인 X", "OX 3문항"],
+        hint: "정답: O · O · O",
+        url: "https://form.naver.com/response/GPydxAZDVPH"
+      },
+
+      {
+        id: "ev_gsi",
+        addedAt: "2026-12-15",
+        title: "성인지통계 12월 퀴즈",
+        source: "한국여성정책연구원 · 공식웹",
+        prize: "🎟️ 문화상품권 30명",
+        dday: "D-15",
+        urgent: false,
+        category: "quiz",
+        tags: ["로그인 X", "객관식 + OX"],
+        hint: "정답: ② 특정직 51.7% · O",
+        url: "https://gsis.kwdi.re.kr/gsis/kr/event/EventView.html"
+      },
+
+      {
+        id: "ev_seoulnight",
+        addedAt: "2026-12-15",
+        title: "서울시×카카오 「오늘밤 서울은」",
+        source: "서울시 · 다음 캠페인",
+        prize: "🍗 교촌·도미노·배스킨·GS25 480명",
+        dday: "D-15",
+        urgent: false,
+        category: "other",
+        tags: ["로그인 X", "테마·밤마실 선택", "주사위 게임"],
+        url: "https://campaign.daum-kg.net/seoul24open/"
+      },
+    ];
+
+  const TODAY_DATE = "2026-12-16";
+  const CAT_LABEL = { quiz: "퀴즈", quick: "설문", other: "참여" };
+
+  const state = { cat: "all", q: "", todo: false, today: false, hintOnly: false, quick: false };
+
+  const $ = (id) => document.getElementById(id);
+
+  function isDone(id) {
+    try { return localStorage.getItem("done_" + id) === "1"; } catch (e) { return false; }
+  }
+  function toggleDone(id) {
+    try {
+      if (isDone(id)) localStorage.removeItem("done_" + id);
+      else localStorage.setItem("done_" + id, "1");
+    } catch (e) {}
+    render();
+  }
+
+  function isQuiz(ev) { return ev.category === "quiz"; }
+  function answerOf(ev) {
+    if (!ev.hint) return "";
+    return ev.hint.replace(/^\s*정답\s*[:：]\s*/, "").trim();
+  }
+
+  function matches(ev) {
+    if (state.cat === "dday" && ev.dday !== "D-DAY") return false;
+    if (state.cat === "quiz" && !isQuiz(ev)) return false;
+    if (state.cat === "survey" && isQuiz(ev)) return false;
+    if (state.todo && isDone(ev.id)) return false;
+    if (state.today && ev.addedAt !== TODAY_DATE) return false;
+    if (state.hintOnly && !ev.hint) return false;
+    if (state.quick && ev.category !== "quick") return false;
+    const q = state.q.trim().toLowerCase();
+    if (q) {
+      const hay = [ev.title, ev.source, ev.prize, ev.hint || "", (ev.tags || []).join(" ")].join(" ").toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  }
+  function visibleEvents() { return EVENTS.filter(matches); }
+
+  /* ---- clipboard ---- */
+  async function writeClipboard(text) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (e) {}
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  let toastTimer;
+  function showToast(msg) {
+    const el = $("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+  }
+
+  async function copyAnswer(id, btn) {
+    const ev = EVENTS.find((e) => e.id === id);
+    if (!ev || !ev.hint) return;
+    const text = answerOf(ev);
+    const ok = await writeClipboard(text);
+    if (ok) {
+      btn.textContent = "복사됨 ✓";
+      btn.classList.add("copied");
+      showToast("정답을 복사했어요 · " + text.slice(0, 30));
+      setTimeout(() => { btn.textContent = "정답 복사"; btn.classList.remove("copied"); }, 1800);
+    } else {
+      openCopyModal(text, "", "정답을 길게 눌러 직접 복사해 주세요.");
+    }
+  }
+
+  /* ---- AI copy modal ---- */
+  function openCopyModal(text, copiedMsg, countText, autoCopy) {
+    $("copy-box").textContent = text;
+    const countEl = $("modal-count");
+    if (countText) { countEl.textContent = countText; countEl.style.display = "block"; }
+    else { countEl.style.display = "none"; }
+    $("copy-modal").classList.add("open");
+    const hint = $("modal-hint");
+    if (autoCopy === false) {
+      hint.textContent = "아래 글을 꾹 눌러 '전체 선택 → 복사' 후 AI 채팅창에 붙여넣으세요.";
+      return;
+    }
+    writeClipboard(text).then((ok) => {
+      if (ok) {
+        hint.textContent = "클립보드에 복사됐어요. AI 채팅창에 붙여넣으면 됩니다.";
+        if (copiedMsg) showToast(copiedMsg);
+      } else {
+        hint.textContent = "아래 글을 꾹 눌러 '전체 선택 → 복사' 후 AI 채팅창에 붙여넣으세요.";
+      }
+    });
+  }
+  function closeModal() { $("copy-modal").classList.remove("open"); }
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+
+  function copyOneForPickle(id) {
+    const ev = EVENTS.find((e) => e.id === id);
+    if (!ev) return;
+    const extra = ev.hint ? " (" + ev.hint + ")" : "";
+    const prompt = "이 무료 이벤트 내 이름·번호로 응모해 줘. 로그인 없이 참여 가능하고, 선택 마케팅 동의는 빼고 필수 동의만 해 줘.\n- " + ev.title + " (" + ev.dday + ")" + extra + "\n- " + ev.url;
+    openCopyModal(prompt, "AI 복붙 명령어를 복사했어요!", "이 이벤트 1건" + (ev.addedAt === TODAY_DATE ? " · 오늘 새로 추가됨" : ""));
+  }
+
+  function copyAllForPickle() {
+    const shown = visibleEvents();
+    const todos = shown.filter((e) => !isDone(e.id));
+    if (!shown.length) { showToast("지금 조건에 해당하는 이벤트가 없어요."); return; }
+    if (!todos.length) { showToast("지금 화면의 이벤트는 이미 다 완료했어요."); return; }
+    const lines = todos.map((ev, i) => {
+      const extra = ev.hint ? " [" + ev.hint + "]" : "";
+      return (i + 1) + ". " + ev.title + " (" + ev.dday + ")" + extra + "\n   " + ev.url;
+    }).join("\n");
+    const head = state.today
+      ? "아래 오늘(" + TODAY_DATE + ") 새로 추가된 무료 기프티콘 이벤트 " + todos.length + "건 내 이름·번호로 대신 응모해 줘!"
+      : "아래 무료 기프티콘 이벤트 " + todos.length + "건 내 이름·번호로 대신 응모해 줘!";
+    const prompt = head + " (선택 마케팅 동의는 체크하지 말고 필수 동의만)\n\n" + lines;
+    const skipped = shown.length - todos.length;
+    const scope = state.today ? "오늘 추가 " + shown.length + "건" : "현재 화면 " + shown.length + "건";
+    const countText = scope + " 중 미완료 " + todos.length + "건을 복사합니다" + (skipped ? " (완료 " + skipped + "건 제외)" : "") + ".";
+    openCopyModal(prompt, todos.length + "건 AI 명령어를 복사했어요!", countText);
+  }
+
+  /* ---- render ---- */
+  function badgeDday(ev) {
+    const cls = ev.urgent || ev.dday === "D-DAY" ? "badge urgent" : "badge";
+    return '<span class="' + cls + '">' + ev.dday + "</span>";
+  }
+
+  function cardHtml(ev) {
+    const done = isDone(ev.id);
+    const isNew = ev.addedAt === TODAY_DATE;
+    const urgent = ev.urgent || ev.dday === "D-DAY";
+    const tags = (ev.tags || []).map((t) => '<span class="tag">' + t + "</span>").join("");
+    const hint = ev.hint
+      ? '<div class="hint"><span class="hint-ico" aria-hidden="true">💡</span>' +
+        '<span class="hint-text">' + ev.hint + "</span>" +
+        '<button class="btn-copy" type="button" onclick="copyAnswer(\'' + ev.id + '\', this)">정답 복사</button></div>'
+      : "";
+    return (
+      '<article class="card' + (done ? " done" : "") + (isNew ? " is-new" : "") + (urgent ? " is-urgent" : "") + '">' +
+        '<div class="card-top">' + badgeDday(ev) +
+          (isNew ? '<span class="badge new">NEW</span>' : "") +
+          '<span class="badge cat' + (isQuiz(ev) ? " quiz" : "") + '">' + (CAT_LABEL[ev.category] || "이벤트") + "</span>" +
+        "</div>" +
+        '<div><h3 class="card-title">' + ev.title + "</h3>" +
+        '<div class="card-source">' + ev.source + "</div></div>" +
+        '<div class="prize">' + ev.prize + "</div>" +
+        (tags ? '<div class="tags">' + tags + "</div>" : "") +
+        hint +
+        '<div class="card-actions">' +
+          '<a class="btn-go" href="' + ev.url + '" target="_blank" rel="noopener">바로 응모 <span aria-hidden="true">↗</span></a>' +
+          '<button class="btn-ai" type="button" title="AI 비서에게 시키기 (복사)" aria-label="AI 비서에게 시키기" onclick="copyOneForPickle(\'' + ev.id + '\')">🤖</button>' +
+          '<button class="btn-check" type="button" title="' + (done ? "완료 취소" : "완료 체크") + '" aria-label="' + (done ? "완료 취소" : "완료 체크") + '" aria-pressed="' + done + '" onclick="toggleDone(\'' + ev.id + '\')">' + (done ? "✓" : "○") + "</button>" +
+        "</div>" +
+      "</article>"
+    );
+  }
+
+  const TITLES = {
+    all: "전체 이벤트",
+    dday: "오늘 마감",
+    quiz: "퀴즈 이벤트",
+    survey: "설문·참여 이벤트",
+  };
+
+  function render() {
+    const total = EVENTS.length;
+    const doneCount = EVENTS.filter((e) => isDone(e.id)).length;
+    const ddayCount = EVENTS.filter((e) => e.dday === "D-DAY").length;
+    const quizCount = EVENTS.filter(isQuiz).length;
+    const surveyCount = total - quizCount;
+    const todayCount = EVENTS.filter((e) => e.addedAt === TODAY_DATE).length;
+    const hintCount = EVENTS.filter((e) => e.hint).length;
+
+    $("stat-all").innerHTML = total + "<small>건</small>";
+    $("stat-dday").innerHTML = ddayCount + "<small>건</small>";
+    $("stat-quiz").innerHTML = quizCount + "<small>건</small>";
+    $("stat-survey").innerHTML = surveyCount + "<small>건</small>";
+    $("n-todo").textContent = total - doneCount;
+    $("n-today").textContent = todayCount;
+    $("n-hint").textContent = hintCount;
+
+    $("p-done").textContent = doneCount;
+    $("p-total").textContent = total;
+    $("p-left").textContent = total - doneCount;
+    const pct = total ? Math.round((doneCount / total) * 100) : 0;
+    $("progress-fill").style.width = pct + "%";
+    $("progress").setAttribute("aria-valuenow", String(pct));
+
+    document.querySelectorAll(".stat").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat === state.cat)));
+
+    const filtered = visibleEvents();
+    $("list-title").textContent = TITLES[state.cat] || "이벤트";
+    $("list-count").textContent = filtered.length + " / " + total;
+
+    const listEl = $("list");
+    if (!filtered.length) {
+      listEl.innerHTML = '<div class="empty"><b>조건에 맞는 이벤트가 없어요</b>검색어를 줄이거나 필터를 해제해 보세요.</div>';
+      return;
+    }
+    listEl.innerHTML = filtered.map(cardHtml).join("");
+  }
+
+  /* ---- events ---- */
+  document.querySelectorAll(".stat").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.cat = state.cat === btn.dataset.cat ? "all" : btn.dataset.cat;
+      render();
+      $("list").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+
+  const searchEl = $("search");
+  searchEl.addEventListener("input", () => {
+    state.q = searchEl.value;
+    $("search-wrap").classList.toggle("has-value", !!searchEl.value);
+    render();
+  });
+  $("search-clear").addEventListener("click", () => {
+    searchEl.value = "";
+    state.q = "";
+    $("search-wrap").classList.remove("has-value");
+    searchEl.focus();
+    render();
+  });
+
+  document.querySelectorAll(".chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const key = chip.dataset.quick;
+      if (key === "todo") state.todo = !state.todo;
+      if (key === "today") state.today = !state.today;
+      if (key === "hint") state.hintOnly = !state.hintOnly;
+      if (key === "quick") state.quick = !state.quick;
+      chip.setAttribute("aria-pressed", String(!!state[key === "hint" ? "hintOnly" : key]));
+      render();
+    });
+  });
+
+  render();
+</script>
+</body>
+</html>

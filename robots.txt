@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://p971011-ui.github.io/today-radar/sitemap.xml
